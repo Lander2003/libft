@@ -1,0 +1,32 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_calloc.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: lmochevi <lmochevi@student.42berlin.d      +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/25 20:15:30 by lmochevi          #+#    #+#             */
+/*   Updated: 2026/11/25 20:15:32 by lmochevi         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+void	*ft_calloc(size_t nmemb, size_t size)
+{
+	size_t			i;
+	size_t			total_size;
+	unsigned char	*ptr;
+
+	if (size != 0 && nmemb > (size_t)-1 / size)
+		return (NULL);
+	i = 0;
+	total_size = nmemb * size;
+	ptr = malloc(total_size);
+	if (!ptr)
+		return (NULL);
+	while (i < total_size)
+	{
+		ptr[i] = 0;
+		i++;
+	}
+	return ((void *)ptr);
+}
