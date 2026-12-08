@@ -9,6 +9,7 @@
 /*   Updated: 2026/11/30 21:01:53 by lmochevi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+#include "libft.h"
 
 char	*ft_strtrim(char const *s1, char const *set)
 {

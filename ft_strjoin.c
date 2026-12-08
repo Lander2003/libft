@@ -9,6 +9,7 @@
 /*   Updated: 2026/11/30 20:23:42 by lmochevi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+#include "libft.h"
 
 char	*ft_strjoin(char const *s1, char const *s2)
 {

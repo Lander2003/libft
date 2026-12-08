@@ -9,6 +9,7 @@
 /*   Updated: 2026/11/30 20:04:49 by lmochevi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+#include "libft.h"
 
 char	*ft_substr(char const *s, unsigned int start, size_t len)
 {
