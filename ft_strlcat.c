@@ -18,14 +18,14 @@ size_t	ft_strlcat(char *dst, const char *src, size_t size)
 	size_t	destination;
 	size_t	source;
 
-	if (size == 0)
-		return (ft_strlen(src));
-	destination = ft_strlen(dst);
+	destination = 0;
+	while (destination < size && dst[destination] != '\0')
+		destination++;
 	source = ft_strlen(src);
-	i = destination;
-	start = 0;
 	if (size <= destination)
 		return (size + source);
+	i = destination;
+	start = 0;
 	while (i < (size - 1) && src[start] != '\0')
 	{
 		dst[i] = src[start];

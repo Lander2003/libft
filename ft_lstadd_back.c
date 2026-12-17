@@ -14,9 +14,8 @@
 
 void	ft_lstadd_back(t_list **lst, t_list *new)
 {
-	t_list	*current_list;
+	t_list	*last;
 
-	current_list = new;
 	if (!lst || !new)
 		return ;
 	if (*lst == NULL)
@@ -24,7 +23,6 @@ void	ft_lstadd_back(t_list **lst, t_list *new)
 		*lst = new;
 		return ;
 	}
-	while (current_list->next != NULL)
-		current_list = current_list->next;
-	current_list->next = new;
+	last = ft_lstlast(*lst);
+	last->next = new;
 }

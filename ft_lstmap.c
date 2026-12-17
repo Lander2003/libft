@@ -12,25 +12,36 @@
 
 #include "libft.h"
 
+static t_list	*ft_create_mapped_node(void *content, void (*del)(void *))
+{
+	t_list	*node;
+
+	node = ft_lstnew(content);
+	if (!node && content)
+		del(content);
+	return (node);
+}
+
 t_list	*ft_lstmap(t_list *lst, void *(*f)(void *), void (*del)(void *))
 {
-	t_list	*new_list;
-	int		size;
+	t_list	*head;
+	t_list	*node;
+	void	*mapped;
 
 	if (!lst || !f || !del)
 		return (NULL);
-	size = ft_lstsize(lst);
+	head = NULL;
 	while (lst != NULL)
 	{
-		new_list = malloc(sizeof(t_list));
-		if (!new_list)
+		mapped = f(lst->content);
+		node = ft_create_mapped_node(mapped, del);
+		if (!node)
 		{
-			ft_lstclear(new_list, del);
+			ft_lstclear(&head, del);
 			return (NULL);
 		}
-		new_list = ft_lstnew(lst->content);
-		new_list->next = lst->next;
+		ft_lstadd_back(&head, node);
 		lst = lst->next;
 	}
-	return (*new_list);
+	return (head);
 }

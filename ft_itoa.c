@@ -22,10 +22,7 @@ char	*ft_itoa(int n)
 	num = n;
 	length = num_length(num);
 	if (num < 0)
-	{
-		sign = -1;
 		num = num * -1;
-	}
 	str = malloc((length + 1) * sizeof(char));
 	if (!str)
 		return (NULL);

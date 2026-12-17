@@ -30,8 +30,10 @@ int	ft_atoi(const char *nptr)
 	}
 	while (nptr[i] >= '0' && nptr[i] <= '9')
 	{
-		result = result * 10 + (nptr[i] - '0');
+		result = result * 10 - (nptr[i] - '0');
 		i++;
 	}
-	return (result * sign);
+	if (sign == -1)
+		return (result);
+	return (-result);
 }

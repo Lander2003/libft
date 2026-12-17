@@ -17,7 +17,7 @@ char	*ft_strmapi(char const *s, char (*f)(unsigned int, char))
 	int		length;
 	char	*str;
 
-	if (!s)
+	if (!s || !f)
 		return (NULL);
 	i = 0;
 	length = ft_strlen(s);

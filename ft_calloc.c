@@ -19,11 +19,13 @@ void	*ft_calloc(size_t nmemb, size_t size)
 
 	if (size != 0 && nmemb > (size_t)-1 / size)
 		return (NULL);
-	i = 0;
 	total_size = nmemb * size;
+	if (total_size == 0)
+		total_size = 1;
 	ptr = malloc(total_size);
 	if (!ptr)
 		return (NULL);
+	i = 0;
 	while (i < total_size)
 	{
 		ptr[i] = 0;
